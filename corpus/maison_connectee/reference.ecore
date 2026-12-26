@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ecore:EPackage xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="maison_connectee" nsURI="http://metagen/corpus/maison_connectee" nsPrefix="maison_connectee" xmi:version="2.0">
+  <eClassifiers xsi:type="ecore:EEnum" name="Grandeur">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="TEMPERATURE"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="HUMIDITE" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="MOUVEMENT" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="LUMINOSITE" value="3"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="TypeActionneur">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="LAMPE"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="VOLET" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="CHAUFFAGE" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="ALARME" value="3"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Operateur">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="INFERIEUR"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="SUPERIEUR" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="EGAL" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Maison">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="adresse" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pieces" eType="#//Piece" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="regles" eType="#//Regle" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Piece">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="surface" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="appareils" eType="#//Appareil" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Appareil" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="identifiant" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="modele" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="niveauBatterie" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="enLigne" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Capteur" eSuperTypes="#//Appareil">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="grandeur" eType="#//Grandeur" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="unite" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="mesures" eType="#//Mesure" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Mesure">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="valeur" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="horodatage" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Actionneur" eSuperTypes="#//Appareil">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="#//TypeActionneur" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="allume" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Regle">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="active" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="conditions" eType="#//Condition" lowerBound="1" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actions" eType="#//Action" lowerBound="1" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Condition">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="operateur" eType="#//Operateur" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="seuil" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="capteur" eType="#//Capteur" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Action">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="commande" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="delai" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="actionneur" eType="#//Actionneur" lowerBound="1"/>
+  </eClassifiers>
+</ecore:EPackage>

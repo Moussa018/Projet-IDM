@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ecore:EPackage xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="transport_aerien" nsURI="http://metagen/corpus/transport_aerien" nsPrefix="transport_aerien" xmi:version="2.0">
+  <eClassifiers xsi:type="ecore:EEnum" name="StatutVol">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="PROGRAMME"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="RETARDE" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="ANNULE" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="TERMINE" value="3"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="ClasseBillet">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="ECONOMIQUE"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="AFFAIRES" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="PREMIERE" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Compagnie">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="codeIata" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="avions" eType="#//Avion" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="vols" eType="#//Vol" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="aeroports" eType="#//Aeroport" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="membres" eType="#//MembreEquipage" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="passagers" eType="#//Passager" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Avion">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="immatriculation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="modele" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="capacite" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Aeroport">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="code" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="ville" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Vol">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numero" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dateDepart" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="dateArrivee" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="statut" eType="#//StatutVol" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="depart" eType="#//Aeroport" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="arrivee" eType="#//Aeroport" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="avion" eType="#//Avion" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="equipage" eType="#//MembreEquipage" lowerBound="2" upperBound="-1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="billets" eType="#//Billet" upperBound="-1" eOpposite="#//Billet/vol"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="MembreEquipage" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="matricule" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Pilote" eSuperTypes="#//MembreEquipage">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numeroLicence" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="heuresVol" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="AgentCabine" eSuperTypes="#//MembreEquipage">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="langues" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" upperBound="-1" unique="false"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Passager">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nom" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="numeroPasseport" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="nationalite" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="reservations" eType="#//Reservation" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Reservation">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="reference" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="date" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDate" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="billets" eType="#//Billet" lowerBound="1" upperBound="-1" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Billet">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="siege" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="classe" eType="#//ClasseBillet" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="prix" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="vol" eType="#//Vol" lowerBound="1" eOpposite="#//Vol/billets"/>
+  </eClassifiers>
+</ecore:EPackage>

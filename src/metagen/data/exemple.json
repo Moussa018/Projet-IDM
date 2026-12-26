@@ -1,0 +1,380 @@
+{
+ "description": "Un festival de musique, désigné par son nom, dispose d'une ou plusieurs scènes et invite des artistes. Une scène a un\nnom et une capacité. Un artiste a un nom et un genre : rock, jazz ou électro. Le festival programme des concerts.\nChaque concert a lieu sur une scène, réunit un ou plusieurs artistes, et a une heure de début, une heure de fin et une\njauge de places en vente. Un concert finit après son début. La jauge est strictement positive et ne dépasse pas la\ncapacité de la scène. Deux concerts ne se chevauchent pas sur une même scène.",
+ "design": {
+  "metamodel": {
+   "name": "festival",
+   "ns_uri": "http://metagen/festival",
+   "ns_prefix": "festival",
+   "enums": [
+    {
+     "name": "Genre",
+     "literals": [
+      "ROCK",
+      "JAZZ",
+      "ELECTRO"
+     ]
+    }
+   ],
+   "classes": [
+    {
+     "name": "Festival",
+     "abstract": false,
+     "supertypes": [],
+     "attributes": [
+      {
+       "name": "nom",
+       "type": "EString",
+       "lower": 1,
+       "upper": 1
+      }
+     ],
+     "references": [
+      {
+       "name": "scenes",
+       "target": "Scene",
+       "containment": true,
+       "lower": 1,
+       "upper": -1,
+       "opposite": null
+      },
+      {
+       "name": "artistes",
+       "target": "Artiste",
+       "containment": true,
+       "lower": 0,
+       "upper": -1,
+       "opposite": null
+      },
+      {
+       "name": "concerts",
+       "target": "Concert",
+       "containment": true,
+       "lower": 0,
+       "upper": -1,
+       "opposite": null
+      }
+     ]
+    },
+    {
+     "name": "Scene",
+     "abstract": false,
+     "supertypes": [],
+     "attributes": [
+      {
+       "name": "nom",
+       "type": "EString",
+       "lower": 1,
+       "upper": 1
+      },
+      {
+       "name": "capacite",
+       "type": "EInt",
+       "lower": 1,
+       "upper": 1
+      }
+     ],
+     "references": []
+    },
+    {
+     "name": "Artiste",
+     "abstract": false,
+     "supertypes": [],
+     "attributes": [
+      {
+       "name": "nom",
+       "type": "EString",
+       "lower": 1,
+       "upper": 1
+      },
+      {
+       "name": "genre",
+       "type": "Genre",
+       "lower": 1,
+       "upper": 1
+      }
+     ],
+     "references": []
+    },
+    {
+     "name": "Concert",
+     "abstract": false,
+     "supertypes": [],
+     "attributes": [
+      {
+       "name": "debut",
+       "type": "EDate",
+       "lower": 1,
+       "upper": 1
+      },
+      {
+       "name": "fin",
+       "type": "EDate",
+       "lower": 1,
+       "upper": 1
+      },
+      {
+       "name": "jauge",
+       "type": "EInt",
+       "lower": 1,
+       "upper": 1
+      }
+     ],
+     "references": [
+      {
+       "name": "scene",
+       "target": "Scene",
+       "containment": false,
+       "lower": 1,
+       "upper": 1,
+       "opposite": null
+      },
+      {
+       "name": "artistes",
+       "target": "Artiste",
+       "containment": false,
+       "lower": 1,
+       "upper": -1,
+       "opposite": null
+      }
+     ]
+    }
+   ]
+  },
+  "constraints": [
+   {
+    "context": "Concert",
+    "name": "finApresDebut",
+    "body": "self.fin > self.debut",
+    "description": "Un concert finit après son début"
+   },
+   {
+    "context": "Festival",
+    "name": "jaugesPositives",
+    "body": "self.concerts->forAll(c | c.jauge > 0)",
+    "description": "Toute jauge est strictement positive"
+   },
+   {
+    "context": "Concert",
+    "name": "jaugeRespecteCapacite",
+    "body": "self.jauge <= self.scene.capacite",
+    "description": "La jauge ne dépasse pas la capacité de la scène"
+   },
+   {
+    "context": "Festival",
+    "name": "pasDeChevauchement",
+    "body": "self.concerts->forAll(a, b | (a <> b and a.scene = b.scene) implies (a.fin <= b.debut or b.fin <= a.debut))",
+    "description": "Deux concerts ne se chevauchent pas sur une même scène"
+   }
+  ],
+  "instance": [
+   {
+    "id": "f",
+    "class_name": "Festival",
+    "attributes": [
+     {
+      "name": "nom",
+      "values": [
+       "Nuits du Port"
+      ]
+     }
+    ],
+    "references": [
+     {
+      "name": "scenes",
+      "targets": [
+       "s1",
+       "s2"
+      ]
+     },
+     {
+      "name": "artistes",
+      "targets": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "name": "concerts",
+      "targets": [
+       "c1",
+       "c2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1",
+    "class_name": "Scene",
+    "attributes": [
+     {
+      "name": "nom",
+      "values": [
+       "Grande scène"
+      ]
+     },
+     {
+      "name": "capacite",
+      "values": [
+       "5000"
+      ]
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "s2",
+    "class_name": "Scene",
+    "attributes": [
+     {
+      "name": "nom",
+      "values": [
+       "Club"
+      ]
+     },
+     {
+      "name": "capacite",
+      "values": [
+       "300"
+      ]
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "a1",
+    "class_name": "Artiste",
+    "attributes": [
+     {
+      "name": "nom",
+      "values": [
+       "Les Embruns"
+      ]
+     },
+     {
+      "name": "genre",
+      "values": [
+       "ROCK"
+      ]
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "a2",
+    "class_name": "Artiste",
+    "attributes": [
+     {
+      "name": "nom",
+      "values": [
+       "Trio Mistral"
+      ]
+     },
+     {
+      "name": "genre",
+      "values": [
+       "JAZZ"
+      ]
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "c1",
+    "class_name": "Concert",
+    "attributes": [
+     {
+      "name": "debut",
+      "values": [
+       "2026-07-10T20:00:00"
+      ]
+     },
+     {
+      "name": "fin",
+      "values": [
+       "2026-07-10T21:30:00"
+      ]
+     },
+     {
+      "name": "jauge",
+      "values": [
+       "4500"
+      ]
+     }
+    ],
+    "references": [
+     {
+      "name": "scene",
+      "targets": [
+       "s1"
+      ]
+     },
+     {
+      "name": "artistes",
+      "targets": [
+       "a1"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "class_name": "Concert",
+    "attributes": [
+     {
+      "name": "debut",
+      "values": [
+       "2026-07-10T22:00:00"
+      ]
+     },
+     {
+      "name": "fin",
+      "values": [
+       "2026-07-10T23:30:00"
+      ]
+     },
+     {
+      "name": "jauge",
+      "values": [
+       "4800"
+      ]
+     }
+    ],
+    "references": [
+     {
+      "name": "scene",
+      "targets": [
+       "s1"
+      ]
+     },
+     {
+      "name": "artistes",
+      "targets": [
+       "a1",
+       "a2"
+      ]
+     }
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "element": "Festival",
+    "choice": "Classe racine contenant scènes, artistes et concerts",
+    "alternatives": "Contenir les concerts dans les scènes",
+    "justification": "La règle de chevauchement et la programmation se lisent au niveau du festival ; un concert changé de scène garde son conteneur."
+   },
+   {
+    "element": "Artiste.genre",
+    "choice": "Énumération",
+    "alternatives": "Attribut EString ; classe Genre",
+    "justification": "Le texte donne une liste fermée de valeurs sans propriété propre."
+   },
+   {
+    "element": "Concert.artistes",
+    "choice": "Référence simple 1..*",
+    "alternatives": "Composition",
+    "justification": "Un artiste peut jouer dans plusieurs concerts : il ne peut pas être contenu par un seul."
+   }
+  ]
+ }
+}
